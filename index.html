@@ -1,6 +1,9 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hermyx</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2b45">
+<link rel="icon" href="icon-192.png">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%}
 body{background:#0b1622;color:#e7eef5;font-family:system-ui,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100%}
@@ -28,6 +31,8 @@ button:disabled{opacity:.6}
   <div class="foot">Доступ по паролю. Расчёт идёт на вашем устройстве, данные скважин никуда не передаются.</div>
 </div>
 <script>
+// регистрация service worker (нужен для «Поделиться → Hermyx» и установки приложения)
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
 function b64d(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)});}
 // тянем свежий app.enc (авто-обновление); офлайн — последний сохранённый
 async function loadEnc(){
